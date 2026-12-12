@@ -2,3 +2,5 @@ my-data/
 .firebase/
 training-data*.json
 *.zip
+node_modules/
+.DS_Store
