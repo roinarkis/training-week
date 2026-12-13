@@ -31,3 +31,5 @@ Then, if the secret name it created differs from `FIREBASE_SERVICE_ACCOUNT`, ope
 GitHub -> repository -> Actions -> "Deploy to Firebase Hosting" -> Run workflow. A green check means it works.
 
 Never paste the key file into a chat. Security rules are not deployed automatically; for a rules change run `npx firebase-tools deploy --only firestore:rules` yourself.
+
+Deploy test: 2026-12-13
