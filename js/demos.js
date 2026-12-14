@@ -21,13 +21,13 @@ export const DEMOS = {
   'sl-glute-bridge': ['videos/sl-glute-bridge-2.mp4', 'videos/sl-glute-bridge-1.mp4'],
   'seated-close-band-knee-ext-hold': ['videos/seated-close-band-knee-ext-1.mp4', 'videos/seated-close-band-knee-ext-2.mp4'],
   'seated-close-band-knee-ext': ['videos/seated-close-band-knee-ext-2.mp4', 'videos/seated-close-band-knee-ext-1.mp4'],
-  'prone-banded-knee-flex-hold': ['videos/prone-banded-knee-flex.mp4'],
-  'prone-banded-knee-flex': ['videos/prone-banded-knee-flex.mp4'],
+  'prone-banded-knee-flex-hold': ['videos/prone-banded-knee-flex.mp4', 'videos/prone-banded-knee-flex-2.mp4'],
+  'prone-banded-knee-flex': ['videos/prone-banded-knee-flex.mp4', 'videos/prone-banded-knee-flex-2.mp4'],
   'band-sl-lateral-step-down': ['videos/band-sl-lateral-step-down.mp4'],
   'band-sl-front-step-down': ['videos/band-sl-front-step-down.mp4'],
   '60cm-close-band-squat': ['videos/60cm-close-band-squat.mp4'],
   '60cm-close-band-squat-hold': ['videos/60cm-close-band-squat-hold.mp4'],
-  'wall-spiderman': ['videos/wall-spiderman-1.mp4', 'videos/wall-spiderman-2.mp4'],
+  'wall-spiderman': ['videos/wall-spiderman.mp4'],
   'box-12-scap-pull-up': ['videos/box-12-scap-pull-up.mp4'],
 };
 
