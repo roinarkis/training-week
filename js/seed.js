@@ -19,6 +19,7 @@ const ROWS = [
   ['Full kneeling purple band scap depression', '3', '6', 'Purple band', '-', '', 0, 0, 'Shoulder Rehab'],
   ['Half squat explosive', '3', '5-6', '40-45-50 kg', '2 min', 'Controlled down, explode up to toes', 1, 0, 'Explosive Power'],
   ['Hamstring curls', '2', '10-15', 'Wall ball', '1 min', 'Feet on a high ball', 0, 0, 'Strengthening'],
+  ['Hamstring curl machine', '3', '8-12', 'Machine', '1-2 min', 'Slow controlled lowering', 1, 0, 'Strengthening'],
   ['Hamstrings', '', '', '-', '-', '', 0, 0, 'Stretching'],
   ['Hip flexor stretch', '', '', 'BW', '-', 'Hip reset 1/5', 0, 0, 'Morning Routine'],
   ['Hamstring stretch', '', '', 'BW', '-', 'Hip reset 2/5', 0, 0, 'Morning Routine'],
@@ -146,7 +147,8 @@ const warm1 = (mine = false) => S('Warm-up', C.warm, [
   E('Leg reach', { sets: '1' }), E('Single leg deadlift hold', { sets: '1' }),
   ...(mine ? bandedPair() : []),
 ]);
-const explosive = (mine = false) => S('Explosive Power', C.power, [E('Half squat explosive'), E(mine ? 'Hip thrust' : 'KB swing')]);
+const explosive = (mine = false) => S('Explosive Power', C.power, [E('Half squat explosive'), E(mine ? 'Hip thrust' : 'KB swing'),
+  ...(mine ? [E('Bulgarian split squat'), E('Hamstring curls'), E('Hamstring curl machine'), E('Seated calf raise')] : [])]);
 const strengthening = (withBulgarian = false) => S('Strengthening', C.strength, [
   sub('Hamstrings & Glutes', C.hg),
   E('Single leg deadlift hold', { sets: '3', reps: '45 sec / side', rest: '1 min', note: 'Hold & activate the glute' }),

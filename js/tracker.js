@@ -313,8 +313,7 @@ export function logHTML(user) {
     ${cardHead('Log', 'My Tracker', 'Weights · body weight · jumps · training days')}
     <div id="c-stats">${statsHTML()}</div>
     <div class="cards">
-      <section class="pan full" id="c-creatine">${creatineCard()}</section>
-      ${ctx.hasPullups() ? Object.keys(KINDS).map(k => `<section class="pan full" id="c-${k}">${counterCard(k)}</section>`).join('') : ''}
+      ${ctx.hasPullups() ? Object.keys(KINDS).filter(k => k === 'push').map(k => `<section class="pan full" id="c-${k}">${counterCard(k)}</section>`).join('') : ''}
       <section class="pan full" id="c-body">${bodyCard()}</section>
       <section class="pan full" id="c-weights">${weightsCard()}</section>
       <section class="pan" id="c-cal">${calCard()}</section>
