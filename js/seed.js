@@ -62,6 +62,7 @@ const ROWS = [
   ['Stair jumps', '3', '6', 'Stairs', '30s', 'Jump up the stairs, land soft and quiet', 0, 0, 'Easy Plyometrics'],
   ['Standing close black band lateral + iso taps', '3', '5 + 5', 'Black band', '-', '', 0, 0, 'Shoulder Rehab'],
   ['Standing close black band lateral open', '3', '8', 'Black band', '-', '', 0, 0, 'Shoulder Rehab'],
+  ['Side to side squat', '2', '8 / side', 'BW', '-', 'Wide stance, shift side to side, sink as deep as you can to increase range', 0, 0, 'Morning Routine'],
   ['Standing KB trap stretch', '3', '1 min', '24 kg KB', '-', '', 0, 0, 'Shoulder Rehab'],
   ['Supinated pull-ups (chin-ups)', '4', '6-8', 'BW', '90s', 'Bicep grip, full hang to chin over bar - log reps per set', 1, 4, 'Upper Body'],
   ['Hanging on the bar', '3', 'max time', 'Pull-up bar', '-', 'Hang as long as you can each set', 0, 0, 'Upper Body'],
@@ -116,7 +117,7 @@ const morningRoutine = (withAbs = false) => S('Morning Routine', C.morning, [
 const myMorning = () => S('Morning Routine', C.morning, [
   E('Hip flexor stretch'), E('Hamstring stretch'), E('Kneeling lunge stretch'), E('90/90 hip stretch'), E('Hip adductor stretch'),
   E('One leg deadlift hold banded'),
-  E('Standing KB trap stretch', { load: '24 kg each side' }),
+  E('Side to side squat', { sets: '2', reps: '8 / side' }),
   E('Deep squat hip opener', { load: 'Bar, 5 kg each side' }),
   E('Hanging on the bar', { sets: '3', reps: 'max time' }),
   E('Skater jumps banded side to side (easy)', { sets: '3', reps: '8' }),
