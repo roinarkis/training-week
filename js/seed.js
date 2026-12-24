@@ -119,7 +119,6 @@ const myMorning = () => S('Morning Routine', C.morning, [
   E('Standing KB trap stretch', { load: '24 kg each side' }),
   E('Deep squat hip opener', { load: 'Bar, 5 kg each side' }),
   E('Hanging on the bar', { sets: '3', reps: 'max time' }),
-  E('Pull ups', { sets: '1', reps: 'max reps' }),
   E('Skater jumps banded side to side (easy)', { sets: '3', reps: '8' }),
   E('Clam shell banded'),
   E('Straight leg side push banded'),
