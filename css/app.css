@@ -297,3 +297,15 @@ body.phone .ex .drag { font-size: 44px; padding: 10px 16px 10px 4px; margin-left
 .reorder-btn { margin: 4px 0 12px; font-size: 18px; padding: 8px 18px; }
 .reorder-btn.on { background: #22c55e; color: #06210f; border-color: #22c55e; }
 body.phone .reorder-btn { font-size: 34px; padding: 14px 30px; border-radius: 16px; margin: 6px 0 18px; }
+
+/* ---- reorder mode: big grab strip on the left of each exercise, compact rows, no stray taps ---- */
+.card.reordering .ex { position: relative; padding-left: 70px; min-height: 58px; border-radius: 12px; margin: 5px 0; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .08); }
+.card.reordering .ex .drag { position: absolute; left: 0; top: 0; bottom: 0; width: 60px; display: flex; align-items: center; justify-content: center; margin: 0; padding: 0; font-size: 34px; opacity: 1; color: #38bdf8; background: rgba(56, 189, 248, .14); border-radius: 12px 0 0 12px; touch-action: none; cursor: grab; }
+.card.reordering .ex .tick, .card.reordering .ex .demo, .card.reordering .ex .ex-det { display: none; }
+.card.reordering .ex.dragging { opacity: .3; }
+.card.reordering .drop-ind { height: 12px; background: #22c55e; box-shadow: 0 0 12px #22c55e; }
+.reorder-hint { display: none; font-size: 16px; color: #9ca3af; margin: -4px 0 10px; }
+.card.reordering .reorder-hint { display: block; }
+body.phone .card.reordering .ex { padding-left: 170px; min-height: 130px; }
+body.phone .card.reordering .ex .drag { width: 150px; font-size: 70px; }
+body.phone .reorder-hint { font-size: 30px; }

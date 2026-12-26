@@ -116,5 +116,5 @@ export function dayHTML(plan, i, wide, log) {
   }
   const tip = d.tip ? `<div class="tip" style="border-left-color:${d.accent}"><b style="color:${d.accent}">Coach tip · </b>${esc(d.tip)}</div>` : '';
   const rb = (hasM || hasE) ? `<button class="btn reorder-btn" data-reorder>✏️ Edit order</button>` : '';
-  return `<div class="card" data-fit="both" ${glow(d.accent)}>${cardHead(DAYS[i], d.title, d.subtitle)}${rb}${body}${tip}</div>`;
+  return `<div class="card" data-fit="both" ${glow(d.accent)}>${cardHead(DAYS[i], d.title, d.subtitle)}${rb}<div class="reorder-hint">Hold the blue ⠿ strip, drag the exercise up or down, then tap Finish.</div>${body}${tip}</div>`;
 }
