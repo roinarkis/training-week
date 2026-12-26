@@ -175,7 +175,7 @@ const rehabDay2 = () => S('Shoulder Rehab', C.rehab, [
 ]);
 const upper = () => S('Upper Body', C.upper, [
   E('Push ups'), E('Supinated pull-ups (chin-ups)'),
-  E('Pec deck / machine fly'), E('Rear delt fly (reverse pec deck)'), E('Biceps curls'), E('Hanging abs on the bar'),
+  E('Pec deck / machine fly'), E('Biceps curls'), E('Hanging abs on the bar'),
 ]);
 const stretching = () => S('Stretching', C.stretch, [E('Hamstrings'), E('Quads'), E('Hip flexors')]);
 const jumpTesting = () => S('Jump Testing', C.jump, [E('Max approach jumps - full effort')]);
