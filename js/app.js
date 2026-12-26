@@ -6,6 +6,7 @@ import { weekHTML, dayHTML } from './render.js';
 import * as tracker from './tracker.js';
 import * as editor from './editor.js';
 import * as demo from './demo.js';
+import { enableDnd } from './dnd.js';
 
 const $ = id => document.getElementById(id);
 const gate = $('gate'), appEl = $('app'), tabsEl = $('tabs'), view = $('view'), toastEl = $('toast');
@@ -89,7 +90,10 @@ async function show(tab, flushFirst = true) {
   tabsEl.querySelector('.on')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   const dayIdx = DAYS.findIndex(d => d.toLowerCase() === tab);
   if (tab === 'week') view.innerHTML = weekHTML(S.plan, S.user, S.log);
-  else if (dayIdx >= 0) view.innerHTML = dayHTML(S.plan, dayIdx, wide(), S.log);
+  else if (dayIdx >= 0) {
+    view.innerHTML = dayHTML(S.plan, dayIdx, wide(), S.log);
+    if (view.firstElementChild) enableDnd(view.firstElementChild, onDayDrop);
+  }
   else if (tab === 'log') view.innerHTML = tracker.logHTML(S.user);
   else if (tab === 'lifts') view.innerHTML = tracker.liftsHTML();
   else if (tab === 'jumps') view.innerHTML = tracker.jumpsHTML();
@@ -103,6 +107,19 @@ async function show(tab, flushFirst = true) {
   } else if (tab === 'account') view.innerHTML = accountHTML();
   window.scrollTo(0, 0);
   fit();
+}
+
+// Drag exercises up/down inside a training day (same list or another block of that day); saved to this user's own plan.
+function onDayDrop({ group, fromList, toList, oldIndex, newIndex }) {
+  if (group !== 'entries') return;
+  const day = S.plan.days[DAYS.findIndex(d => d.toLowerCase() === S.tab)];
+  if (!day) return;
+  const entries = l => day[l.closest('[data-sess]').dataset.sess === 'm' ? 'morning' : 'evening'][Number(l.dataset.si)].entries;
+  const from = entries(fromList), to = entries(toList);
+  const [x] = from.splice(oldIndex, 1);
+  to.splice(newIndex, 0, x);
+  store.savePlan(S.user.uid, S.plan).catch(() => toast('Could not save the new order'));
+  show(S.tab, false);
 }
 
 function accountHTML() {

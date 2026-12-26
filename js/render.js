@@ -67,23 +67,23 @@ export function weekHTML(plan, user, log) {
 
 function entryHTML(e, tk) {
   if (e.type === 'subtitle') {
-    return `<div class="sub-row" style="color:${e.color}">${esc(e.text)}</div>`;
+    return `<div class="dnd-item sub-row" style="color:${e.color}">${esc(e.text)}</div>`;
   }
   const d = dose(e), det = detailLine(e);
   const dk = demoKey(e.name);
   const play = dk ? `<button class="demo" data-demo="${dk}" data-title="${esc(e.name)}" title="Watch how to do it" aria-label="Watch how to do ${esc(e.name)}">▶</button>` : '';
   const tick = tk ? `<button class="tick${tk.on[e.name] ? ' on' : ''}" data-tick="${esc(tk.sess + '|' + tk.title + '|' + e.name)}" data-date="${tk.date}" aria-label="Mark ${esc(e.name)} done">${tk.on[e.name] ? '✓' : ''}</button>` : '';
-  return `<div class="ex"><div class="ex-top"><span class="ex-n">${tick}${play}${esc(e.name)}</span><span class="ex-d">${esc(d)}</span></div>` +
+  return `<div class="dnd-item ex"><div class="ex-top"><span class="ex-n"><span class="drag" title="Drag to reorder">⠿</span>${tick}${play}${esc(e.name)}</span><span class="ex-d">${esc(d)}</span></div>` +
     (det ? `<div class="ex-det">${esc(det)}</div>` : '') + `</div>`;
 }
 
-function sectionHTML(s, sess, date, ticks) {
+function sectionHTML(s, sess, date, ticks, si) {
   const ex = s.entries.filter(e => e.type !== 'subtitle');
   const on = {}; ex.forEach(e => { if (ticks[sess + '|' + s.title + '|' + e.name]) on[e.name] = true; });
   const tk = { sess, title: s.title, date, on }, n = ex.filter(e => on[e.name]).length;
   const cnt = ex.length ? `<span class="blk-n${n === ex.length ? ' all' : ''}">${n}/${ex.length}</span>` : '';
   return `<div class="blk" data-sess="${sess}"><div class="blk-h" style="color:${s.color}"><i style="background:${s.color}"></i>${esc(s.title)}${cnt}</div>` +
-    s.entries.map(e => entryHTML(e, tk)).join('') + `</div>`;
+    `<div class="elist" data-dnd="entries" data-si="${si}">` + s.entries.map(e => entryHTML(e, tk)).join('') + `</div></div>`;
 }
 
 const sizeOf = secs => secs.reduce((n, s) => n + 1 + s.entries.length, 0);
@@ -94,7 +94,7 @@ export function dayHTML(plan, i, wide, log) {
   const hasM = d.morning.length > 0, hasE = d.evening.length > 0;
   const box = (key, label, color, cols, secs) =>
     `<div class="sess" style="border-color:${color}"><div class="sess-h" style="color:${color}">${label}</div>` +
-    `<div class="cols" style="column-count:${cols}">${secs.map(x => sectionHTML(x, key, date, ticks)).join('')}</div></div>`;
+    `<div class="cols" style="column-count:${cols}">${secs.map((x, si) => sectionHTML(x, key, date, ticks, si)).join('')}</div></div>`;
 
   let body;
   if (!hasM && !hasE) {
