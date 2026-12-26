@@ -119,7 +119,9 @@ function onDayDrop({ group, fromList, toList, oldIndex, newIndex }) {
   const [x] = from.splice(oldIndex, 1);
   to.splice(newIndex, 0, x);
   store.savePlan(S.user.uid, S.plan).catch(() => toast('Could not save the new order'));
+  const y = window.scrollY;
   show(S.tab, false);
+  window.scrollTo(0, y); requestAnimationFrame(() => window.scrollTo(0, y));
 }
 
 function accountHTML() {
