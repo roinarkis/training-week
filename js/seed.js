@@ -62,6 +62,8 @@ const ROWS = [
   ['Stair jumps', '3', '6', 'Stairs', '30s', 'Jump up the stairs, land soft and quiet', 0, 0, 'Easy Plyometrics'],
   ['Standing close black band lateral + iso taps', '3', '5 + 5', 'Black band', '-', '', 0, 0, 'Shoulder Rehab'],
   ['Standing close black band lateral open', '3', '8', 'Black band', '-', '', 0, 0, 'Shoulder Rehab'],
+  ['Pogo jumps with jump rope', '1', '30 sec', 'Jump rope', '-', 'Light, springy ankles', 0, 0, 'Warm-up'],
+  ['Single leg deadlift', '1', '8 / side', 'BW', '-', 'Hinge on one leg, slow and controlled', 0, 0, 'Warm-up'],
   ['Side to side squat', '2', '8 / side', 'BW', '-', 'Wide stance, shift side to side, sink as deep as you can to increase range', 0, 0, 'Morning Routine'],
   ['Standing KB trap stretch', '3', '1 min', '24 kg KB', '-', '', 0, 0, 'Shoulder Rehab'],
   ['Supinated pull-ups (chin-ups)', '4', '6-8', 'BW', '90s', 'Bicep grip, full hang to chin over bar - log reps per set', 0, 0, 'Upper Body'],
@@ -141,7 +143,9 @@ const kneeDay2 = () => S('Knee Strengthening Day 2', C.hg, [
   E('Prone banded knee flex'), E('Band: SL front step down'), E('60cm close band squat hold'),
 ]);
 const abs = () => S('Abs', C.abs, [E('10 min abs workout')]);
-const warm2 = () => S('Warm-up', C.warm, [E('Leg reach'), E('Light deadlift'), E("World's greatest stretch"), E('Single leg deadlift hold')]);
+const warm2 = (mine = false) => S('Warm-up', C.warm, mine ? [
+  E('Pogo jumps with jump rope', { sets: '1' }), E('Single leg deadlift', { sets: '1' }), E('Side to side squat', { sets: '1', reps: '8 / side' }),
+] : [E('Leg reach'), E('Light deadlift'), E("World's greatest stretch"), E('Single leg deadlift hold')]);
 const warm1 = (mine = false) => S('Warm-up', C.warm, [
   E('Band side walk side to side', { sets: '1', note: '' }), E("World's greatest stretch", { sets: '1' }),
   E('Leg reach', { sets: '1' }), E('Single leg deadlift hold', { sets: '1' }),
@@ -209,12 +213,12 @@ export function ownerPlan() {
     version: 1,
     days: [
       day('Legs - Strength + Power', '+ Shoulder Rehab Day 1', 'Shoulder rehab: 3 rounds as a circuit. Evening: give the explosive block full intent - rest the full 2 min.', ACC[0],
-        [myMorning(), rehabDay1()], [warm2(), explosive(true)]),
+        [myMorning(), rehabDay1()], [warm2(true), explosive(true)]),
       day('Easy Plyo + Practice with Noy', 'Evening practice with Noy', 'Morning: keep the plyo light. Evening: practice with Noy.', ACC[1],
         [myMorning(), rehabDay1(), warm1(true), plyo(3)], [noy()]),
       day('Upper Body (Push + Pull)', '+ Knee Strengthening Day 1', UPTIP, ACC[2], [kneeDay1(), strengthening(true)], [upper()]),
       day('Legs - Strength + Power', '+ Shoulder Rehab Day 2', 'Morning: give the explosive block full intent - rest the full 2 min. Evening shoulder rehab: 3 rounds as a circuit.', ACC[3],
-        [myMorning(), warm2(), explosive(true)], [rehabDay2()]),
+        [myMorning(), warm2(true), explosive(true)], [rehabDay2()]),
       day('Upper Body (Push + Pull)', '+ Knee Strengthening Day 2', UPTIP, ACC[4], [kneeDay2(), strengthening(true)], [upper()]),
       day('Rest', 'Shoulder Rehab Day 1 + stretching', 'Shoulder rehab Day 1: 3 rounds as a circuit. Evening: easy stretching only - let the body recover.', ACC[5],
         [myMorning(), rehabDay1()], [stretching()]),
