@@ -159,7 +159,7 @@ const strengthening = (withBulgarian = false) => S('Strengthening', C.strength, 
   sub('Hip Flexors', C.flex), E('Lying band knee-to-chest'), E('Seated straight-leg over dumbbells'),
   ...(withBulgarian ? [sub('Shins (shin splints)', C.calves), E('Tibialis raise (seated, KB on foot)')] : []),
   sub('Calves', C.calves), E('Seated calf raise'), ...(withBulgarian ? [E('One leg calf raises')] : []),
-  sub('Quads', C.quads), E('Wall sit'), ...(withBulgarian ? [E('Bulgarian split squat'), E('Banded pistol squat to a box', { sets: '3', reps: '8' })] : []),
+  sub('Quads', C.quads), ...(withBulgarian ? [E('Banded pistol squat to a box', { sets: '3', reps: '8' })] : [E('Wall sit')]),
 ]);
 const plyo = (sets, title = 'Easy Plyometrics') => S(title, C.plyo, [
   E('Pogo jump', { sets: String(sets) }), E('Stair jumps', { sets: String(sets) }), E('Depth jump from 50cm box', { sets: String(sets) }),
