@@ -84,6 +84,7 @@ const wide = () => innerWidth > innerHeight * 1.1;
 
 async function show(tab, flushFirst = true) {
   if (flushFirst && S.tab === 'plan') await editor.flush();
+  if (tab !== S.tab) S.reorder = false;
   S.tab = tab;
   document.body.classList.toggle('wide', wide());
   [...tabsEl.children].forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
@@ -93,6 +94,7 @@ async function show(tab, flushFirst = true) {
   else if (dayIdx >= 0) {
     view.innerHTML = dayHTML(S.plan, dayIdx, wide(), S.log);
     if (view.firstElementChild) enableDnd(view.firstElementChild, onDayDrop);
+    syncReorder();
   }
   else if (tab === 'log') view.innerHTML = tracker.logHTML(S.user);
   else if (tab === 'lifts') view.innerHTML = tracker.liftsHTML();
@@ -108,6 +110,19 @@ async function show(tab, flushFirst = true) {
   window.scrollTo(0, 0);
   fit();
 }
+
+// Reordering is off until the person taps "Edit order" (so exercises can't be dragged by accident); "Finish" turns it off.
+function syncReorder() {
+  const card = view.firstElementChild, btn = card && card.querySelector('[data-reorder]');
+  if (!card || !btn) return;
+  card.classList.toggle('reordering', !!S.reorder);
+  btn.textContent = S.reorder ? '✓ Finish' : '✏️ Edit order';
+  btn.classList.toggle('on', !!S.reorder);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-reorder]'); if (!b || !view.contains(b)) return;
+  S.reorder = !S.reorder; syncReorder();
+});
 
 // Drag exercises up/down inside a training day (same list or another block of that day); saved to this user's own plan.
 function onDayDrop({ group, fromList, toList, oldIndex, newIndex }) {

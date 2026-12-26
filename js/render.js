@@ -115,5 +115,6 @@ export function dayHTML(plan, i, wide, log) {
     body = `<div class="sessions one">${box('e', '🌙 Evening', '#c4b5fd', wide ? 2 : 1, d.evening)}</div>`;
   }
   const tip = d.tip ? `<div class="tip" style="border-left-color:${d.accent}"><b style="color:${d.accent}">Coach tip · </b>${esc(d.tip)}</div>` : '';
-  return `<div class="card" data-fit="both" ${glow(d.accent)}>${cardHead(DAYS[i], d.title, d.subtitle)}${body}${tip}</div>`;
+  const rb = (hasM || hasE) ? `<button class="btn reorder-btn" data-reorder>✏️ Edit order</button>` : '';
+  return `<div class="card" data-fit="both" ${glow(d.accent)}>${cardHead(DAYS[i], d.title, d.subtitle)}${rb}${body}${tip}</div>`;
 }

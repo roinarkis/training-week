@@ -289,3 +289,11 @@ body.phone .blk-n { font-size: 24px; padding: 3px 16px; }
 .ex .drag:hover { transform: none; opacity: 1; }
 .blk .elist { min-height: 8px; }
 body.phone .ex .drag { font-size: 44px; padding: 10px 16px 10px 4px; margin-left: -6px; opacity: .7; }
+
+/* reorder mode: handles are hidden until "Edit order" is on */
+.ex .drag { display: none; }
+.card.reordering .ex .drag { display: inline-block; }
+.card.reordering .ex { background: rgba(255, 255, 255, .03); }
+.reorder-btn { margin: 4px 0 12px; font-size: 18px; padding: 8px 18px; }
+.reorder-btn.on { background: #22c55e; color: #06210f; border-color: #22c55e; }
+body.phone .reorder-btn { font-size: 34px; padding: 14px 30px; border-radius: 16px; margin: 6px 0 18px; }
