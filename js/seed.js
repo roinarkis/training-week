@@ -156,7 +156,7 @@ const explosive = (mine = false) => S('Explosive Power', C.power, [E('Half squat
 const strengthening = (withBulgarian = false) => S('Strengthening', C.strength, [
   sub('Hamstrings & Glutes', C.hg),
   E('Single leg deadlift hold', { sets: '3', reps: '45 sec / side', rest: '1 min', note: 'Hold & activate the glute' }),
-  E('Hamstring curls'),
+  ...(withBulgarian ? [] : [E('Hamstring curls')]),
   sub('Adductors', C.add), E('Cossack squat on rowing machine'), ...(withBulgarian ? [] : [E('Copenhagen hold')]),
   sub('Hip Stability', C.hips), E('Side walk back & forth'), E('Band side walk side to side'), E('Pissing dog (fire hydrant)'),
   ...(withBulgarian ? [E('Skater jumps banded side to side (easy)', { sets: '3', reps: '8' })] : []),
